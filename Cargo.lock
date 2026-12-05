@@ -1786,16 +1786,19 @@ checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 
 [[package]]
 name = "markrush"
-version = "26.11.9"
+version = "26.12.4"
 dependencies = [
  "directories",
  "eframe",
  "egui",
  "embed-resource",
  "open",
+ "raw-window-handle",
  "rfd",
  "serde",
  "serde_json",
+ "smithay-client-toolkit 0.20.0",
+ "wayland-backend",
  "windows-sys 0.61.2",
 ]
 

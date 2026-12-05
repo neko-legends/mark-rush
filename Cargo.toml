@@ -1,6 +1,6 @@
 [package]
 name = "markrush"
-version = "26.11.9"
+version = "26.12.4"
 edition = "2024"
 license = "MIT"
 description = "Fast cross-platform local Markdown viewer/editor"
@@ -24,3 +24,7 @@ embed-resource = "3.0.9"
 # Linux: also build the OpenGL renderer as a fallback when wgpu cannot start.
 [target.'cfg(target_os = "linux")'.dependencies]
 eframe = { version = "0.34.2", features = ["glow"] }
+# Linux: Wayland file drag-and-drop (winit only supports drops on X11).
+raw-window-handle = "0.6"
+sctk = { package = "smithay-client-toolkit", version = "0.20", default-features = false, features = ["calloop"] }
+wayland-backend = { version = "0.3", default-features = false, features = ["client_system", "dlopen"] }

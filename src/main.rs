@@ -16,6 +16,8 @@ use eframe::egui::Widget;
 use serde::{Deserialize, Serialize};
 
 mod i18n;
+#[cfg(target_os = "linux")]
+mod wayland_dnd;
 
 use i18n::{tr, trf};
 
@@ -645,6 +647,8 @@ struct MarkRushApp {
     rename_name: String,
     print_preview: Option<PrintDocument>,
     window_title: String,
+    #[cfg(target_os = "linux")]
+    wayland_drops: Option<wayland_dnd::WaylandDropTarget>,
 }
 
 impl MarkRushApp {
@@ -709,6 +713,8 @@ impl MarkRushApp {
             rename_name: String::new(),
             print_preview: None,
             window_title: String::new(),
+            #[cfg(target_os = "linux")]
+            wayland_drops: wayland_dnd::WaylandDropTarget::new(cc),
         };
 
         app.apply_startup_target();
@@ -2246,7 +2252,8 @@ impl MarkRushApp {
         sidebar_rect: egui::Rect,
         workspace_rect: egui::Rect,
     ) {
-        let (dropped_paths, dropped_in_workspace) = ctx.input(|input| {
+        #[allow(unused_mut)]
+        let (mut dropped_paths, mut dropped_in_workspace) = ctx.input(|input| {
             let dropped_paths = input
                 .raw
                 .dropped_files
@@ -2268,6 +2275,26 @@ impl MarkRushApp {
                 dropped_in_workspace,
             )
         });
+
+        // Wayland drops arrive from our own listener (winit has none there),
+        // with the drop position in logical pixels instead of the pointer.
+        #[cfg(target_os = "linux")]
+        if let Some(target) = &self.wayland_drops {
+            let points_per_logical = ctx.input(|input| {
+                input.viewport().native_pixels_per_point.unwrap_or(1.0)
+            }) / ctx.pixels_per_point();
+            for drop in target.take_drops() {
+                let pos = egui::pos2(
+                    drop.logical_pos.0 as f32 * points_per_logical,
+                    drop.logical_pos.1 as f32 * points_per_logical,
+                );
+                if !sidebar_rect.contains(pos) && !workspace_rect.contains(pos) {
+                    continue;
+                }
+                dropped_in_workspace |= workspace_rect.contains(pos) && !sidebar_rect.contains(pos);
+                dropped_paths.extend(drop.paths);
+            }
+        }
 
         if dropped_paths.is_empty() {
             return;
