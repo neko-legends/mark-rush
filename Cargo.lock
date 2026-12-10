@@ -1786,7 +1786,7 @@ checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 
 [[package]]
 name = "markrush"
-version = "26.12.4"
+version = "26.12.9"
 dependencies = [
  "directories",
  "eframe",
@@ -1797,8 +1797,7 @@ dependencies = [
  "rfd",
  "serde",
  "serde_json",
- "smithay-client-toolkit 0.20.0",
- "wayland-backend",
+ "smithay-clipboard",
  "windows-sys 0.61.2",
 ]
 
@@ -2994,8 +2993,6 @@ dependencies = [
 [[package]]
 name = "smithay-clipboard"
 version = "0.7.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "71704c03f739f7745053bde45fa203a46c58d25bc5c4efba1d9a60e9dba81226"
 dependencies = [
  "libc",
  "smithay-client-toolkit 0.20.0",

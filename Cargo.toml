@@ -1,6 +1,6 @@
 [package]
 name = "markrush"
-version = "26.12.4"
+version = "26.12.9"
 edition = "2024"
 license = "MIT"
 description = "Fast cross-platform local Markdown viewer/editor"
@@ -24,7 +24,12 @@ embed-resource = "3.0.9"
 # Linux: also build the OpenGL renderer as a fallback when wgpu cannot start.
 [target.'cfg(target_os = "linux")'.dependencies]
 eframe = { version = "0.34.2", features = ["glow"] }
-# Linux: Wayland file drag-and-drop (winit only supports drops on X11).
+# Linux: Wayland file drag-and-drop (winit only supports drops on X11). The
+# drops come through the clipboard's Wayland listener, patched below.
 raw-window-handle = "0.6"
-sctk = { package = "smithay-client-toolkit", version = "0.20", default-features = false, features = ["calloop"] }
-wayland-backend = { version = "0.3", default-features = false, features = ["client_system", "dlopen"] }
+smithay-clipboard = "0.7.3"
+
+# smithay-clipboard plus file drops, so the clipboard and drag-and-drop share
+# one Wayland data device. See vendor/smithay-clipboard/README.md.
+[patch.crates-io]
+smithay-clipboard = { path = "vendor/smithay-clipboard" }
