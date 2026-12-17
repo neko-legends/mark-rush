@@ -1,6 +1,6 @@
 [package]
 name = "markrush"
-version = "26.12.9"
+version = "26.12.16"
 edition = "2024"
 license = "MIT"
 description = "Fast cross-platform local Markdown viewer/editor"

@@ -1,5 +1,5 @@
 param(
-    [string]$BuildStamp = '20261209000000'
+    [string]$BuildStamp = '20261216000000'
 )
 
 $ErrorActionPreference = 'Stop'

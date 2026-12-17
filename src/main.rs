@@ -21,7 +21,7 @@ mod wayland_dnd;
 
 use i18n::{tr, trf};
 
-const MARKDOWN_EXTENSIONS: &[&str] = &["md", "markdown", "mdown", "mdx", "mkd", "rmd"];
+const MARKDOWN_EXTENSIONS: &[&str] = &["md", "markdown", "mdown", "mdx", "mkd", "rmd", "txt"];
 const APP_BUILD_LABEL: &str = env!("MARKRUSH_BUILD_LABEL");
 const MAX_STORED_STATUS: usize = 180;
 const MAX_STORED_FILE_VIEW_STATES: usize = 250;
